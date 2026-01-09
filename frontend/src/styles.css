@@ -1,0 +1,373 @@
+/* Improved CSS for better UI */
+html {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  height: 100%;
+  display: block;
+  font-family: 'Roboto', sans-serif;
+}
+
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.todo-list {
+  background: #FFF;
+  font-size: 18px;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2rem;
+  color: #0b3b3f;
+  font-weight: 300;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.count {
+  color: #4a7;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid #e6ecec;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(39, 253, 199, 0.1);
+}
+
+.filter-btn.active {
+  background: linear-gradient(90deg, #27FDC7, #0FC0F5);
+  color: white;
+  border: none;
+}
+
+.clear-btn {
+  background: transparent;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.clear-btn:hover {
+  color: #c33;
+}
+
+.tasks-container {
+  margin-bottom: 1.5rem;
+}
+
+.todo {
+  display: block;
+  position: relative;
+  padding: 1rem 1rem 1rem 16%;
+  margin: 0 auto;
+  cursor: pointer;
+  border-bottom: solid 1px #eee;
+  transition: background-color 0.2s ease;
+}
+
+.todo:hover {
+  background-color: rgba(39, 253, 199, 0.05);
+}
+
+.todo:last-child {
+  border-bottom: none;
+}
+
+.todo__state {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.todo__text {
+  color: #1d565a;
+  transition: all 0.4s linear 0.4s;
+  word-wrap: break-word;
+}
+
+.edit-input {
+  width: 100%;
+  font-size: 18px;
+  padding: 0.5rem;
+  border-radius: 6px;
+  border: 2px solid #27FDC7;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.edit-input:focus {
+  border-color: #0FC0F5;
+}
+
+.todo__icon {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  margin: auto;
+  fill: none;
+  stroke: #27FDC7;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.todo__line,
+.todo__box,
+.todo__check {
+  transition: stroke-dashoffset 0.8s cubic-bezier(.9,.0,.5,1);
+}
+
+.todo__circle {
+  stroke: #27FDC7;
+  stroke-dasharray: 1 6;
+  stroke-width: 0;
+  transform-origin: 13.5px 12.5px;
+  transform: scale(0.4) rotate(0deg);
+}
+
+@keyframes explode {
+  30% {
+    stroke-width: 3;
+    stroke-opacity: 1;
+    transform: scale(0.8) rotate(40deg);
+  }
+  100% {
+    stroke-width: 0;
+    stroke-opacity: 0;
+    transform: scale(1.1) rotate(60deg);
+  }
+}
+
+.todo__icon {
+  transform: scale(0.75);
+  transform-origin: left center;
+}
+
+.todo {
+  padding-left: 14%;
+}
+
+.todo__box {
+  stroke-dasharray: 56.1053, 56.1053;
+  stroke-dashoffset: 0;
+  transition-delay: 0.16s;
+}
+
+.todo__check {
+  stroke: #27FDC7;
+  stroke-dasharray: 9.8995, 9.8995;
+  stroke-dashoffset: 9.8995;
+  transition-duration: 0.32s;
+}
+
+.todo__line {
+  stroke-dasharray: 140, 1400;
+  stroke-dashoffset: 140;
+}
+
+.todo__circle {
+  animation-delay: 0.56s;
+  animation-duration: 0.56s;
+}
+
+.todo__state:checked ~ .todo__text {
+  transition-delay: 0s;
+  color: #5EBEC1;
+  opacity: 0.6;
+}
+
+.todo__state:checked ~ .todo__icon .todo__box {
+  stroke-dashoffset: 56.1053;
+  transition-delay: 0s;
+}
+
+.todo__state:checked ~ .todo__icon .todo__line {
+  stroke-dashoffset: -8;
+}
+
+.todo__state:checked ~ .todo__icon .todo__check {
+  stroke-dashoffset: 0;
+  transition-delay: 0.48s;
+}
+
+.todo__state:checked ~ .todo__icon .todo__circle {
+  animation-name: explode;
+}
+
+.add-task {
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.add-task form {
+  display: flex;
+  width: 100%;
+}
+
+.add-task input {
+  flex: 1;
+  padding: 1rem;
+  font-size: 18px;
+  border: 2px solid #ddd;
+  border-radius: 6px 0 0 6px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.add-task input:focus {
+  border-color: #27FDC7;
+}
+
+.add-task button {
+  padding: 0 1.5rem;
+  font-size: 24px;
+  background: linear-gradient(90deg, #27FDC7, #0FC0F5);
+  color: white;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.add-task button:hover {
+  background: linear-gradient(90deg, #0FC0F5, #27FDC7);
+}
+
+.edit-btn {
+  position: absolute;
+  right: 3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+  color: #888;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.todo:hover .edit-btn {
+  opacity: 1;
+}
+
+.edit-btn:hover {
+  color: #0FC0F5;
+}
+
+.delete-btn {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  color: #c33;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.todo:hover .delete-btn {
+  opacity: 1;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 1rem;
+  }
+  .todo-list {
+    padding: 1.5rem;
+    max-width: 100%;
+  }
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .controls {
+    justify-content: space-between;
+  }
+  .filters {
+    order: 1;
+  }
+  .count {
+    order: 2;
+  }
+  .clear-btn {
+    order: 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .todo-list {
+    font-size: 16px;
+  }
+  .header h1 {
+    font-size: 1.5rem;
+  }
+  .add-task input {
+    font-size: 16px;
+  }
+  .edit-btn {
+    right: 2.5rem;
+  }
+  .delete-btn {
+    right: 0.5rem;
+  }
+}
